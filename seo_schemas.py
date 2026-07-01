@@ -1,7 +1,7 @@
 """Pydantic-схемы SEO-интеграции (MAR-8 Phase A)."""
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
