@@ -29,6 +29,10 @@ async def create_campaign(payload: CampaignCreate, session: AsyncSession = Depen
         channel=payload.channel,
         budget=Decimal(str(payload.budget)),
         leads=payload.leads,
+        utm_source=payload.utm_source,
+        utm_medium=payload.utm_medium,
+        utm_campaign=payload.utm_campaign,
+        goal=payload.goal,
     )
     session.add(obj)
     await session.commit()
@@ -49,7 +53,14 @@ async def launch_campaign(
     core.event_bus.emit(
         session,
         "marketing.campaign.launched",
-        {"name": obj.name, "leads": obj.leads, "channel": obj.channel},
+        {
+            "name": obj.name,
+            "leads": obj.leads,
+            "channel": obj.channel,
+            "utm_source": obj.utm_source,
+            "utm_medium": obj.utm_medium,
+            "utm_campaign": obj.utm_campaign,
+        },
     )
     await session.commit()
     return obj

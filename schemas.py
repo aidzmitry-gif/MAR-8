@@ -9,6 +9,10 @@ class CampaignCreate(BaseModel):
     channel: str = ""
     budget: float = 0
     leads: int = 0
+    utm_source: str = ""
+    utm_medium: str = ""
+    utm_campaign: str = ""
+    goal: str = ""
 
 
 class CampaignOut(BaseModel):
@@ -19,3 +23,7 @@ class CampaignOut(BaseModel):
     channel: str
     budget: float
     leads: int
+    utm_source: str = ""
+    utm_medium: str = ""
+    utm_campaign: str = ""
+    goal: str = ""

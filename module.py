@@ -3,7 +3,8 @@ from __future__ import annotations
 
 from core.runtime.contract import ModuleContract, Widget
 from core.runtime.core import Core
-from modules.marketing import routes
+from modules.marketing import routes, seo_routes
+from modules.marketing.seo_events import on_lead_received
 
 
 class MarketingModule(ModuleContract):
@@ -13,6 +14,8 @@ class MarketingModule(ModuleContract):
 
     def register(self, core: Core) -> None:
         core.include_router(routes.router, prefix=self.api_prefix)
+        core.include_router(seo_routes.router, prefix=self.api_prefix)
+        core.subscribe("sales.lead.received", on_lead_received)
         core.register_widget(Widget("marketing", "Маркетинг", source="marketing.campaigns"))
 
 
