@@ -9,7 +9,7 @@ logger = logging.getLogger("aios.marketing.seo")
 
 
 async def on_lead_received(payload: dict, ctx) -> None:
-    """``sales.lead.received`` → атрибуция лида к SEO-кампании по UTM."""
+    """``leads.lead.received`` → атрибуция лида к SEO-кампании по UTM."""
     if ctx is None:
         return
 
