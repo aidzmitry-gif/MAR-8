@@ -52,7 +52,11 @@ async def seo_webhook(
         if not verify_hmac_signature(body, secret, signature):
             raise HTTPException(status_code=403, detail="Неверная подпись SEO webhook")
     else:
-        logger.warning("marketing.seo: webhook без AIOS_SEO_WEBHOOK_SECRET — приём открыт")
+        # Пустой секрет: в проде — fail-closed (иначе аноним пишет в marketing-таблицы),
+        # в dev — приём открыт для локали (как telegram-webhook). PLATFORM #2.
+        if not core.config.environment.lower().startswith("dev"):
+            raise HTTPException(status_code=403, detail="SEO webhook secret не настроен")
+        logger.warning("marketing.seo: webhook без AIOS_SEO_WEBHOOK_SECRET — приём открыт (dev)")
 
     try:
         envelope = SeoWebhookEnvelope.model_validate_json(body)
